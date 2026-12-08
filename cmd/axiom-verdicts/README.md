@@ -39,7 +39,19 @@ bash cmd/axiom-verdicts/run_all.sh
 
 # Run against a specific corpus file
 python3 cmd/axiom-verdicts/testax_vp001.py --corpus /path/to/axioms.json
+
+# Bounded record reader (record text is data; verdicts are not rewritten)
+python3 cmd/axiom-verdicts/axiom_reader.py --corpus axioms.json --id AX-GO-001
+python3 cmd/axiom-verdicts/axiom_reader.py --query verdict=DISPUTED --limit 20
+python3 cmd/axiom-verdicts/axiom_reader.py --census --corpus axioms.json
+
+# Reader tests
+python3 cmd/axiom-verdicts/test_axiom_reader.py
 ```
+
+Reader exit status: `0` records returned, `2` `NO_MATCH`, `1` invalid limit
+(above 20), invalid revision, invalid path, or invalid query. `--revision`
+is the lowercase sha256 of the corpus file bytes, not a git commit id.
 
 ## Gate Convention
 
