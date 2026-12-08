@@ -23,6 +23,13 @@ cmd/axiom-verdicts/
   testax_vp003.py       # VP-003: A dispute must have a stated reason
   testax_vp004.py       # VP-004: Coverage check — fail closed
   testax_vp005.py       # VP-005: Idempotent merge
+  testax_vp006.py       # VP-006: Pinned integrity ledger readback
+  testax_vp007.py       # VP-007: Mixed-verdict equation collision freeze
+  testax_vp008.py       # VP-008: Source-path and locator pins
+  testax_vp009.py       # VP-009: P0 hold freeze
+  audit_integrity.py    # Classifier + review-batch writer (does not mutate axioms.json)
+  lane2_candidates.py   # Lane 2 redis/locator/falsification evidence (no canon writes)
+  pinned_integrity_v1.json
   testax_template.py    # Template for new TestAX gates
   run_all.sh            # Unified runner
   README.md             # This file
@@ -59,6 +66,22 @@ python3 cmd/axiom-verdicts/testax_vp001.py --corpus /path/to/axioms.json
 | VP-003 | ∀v ∈ V: v.verdict = DISPUTED → v.discrepancy ≠ "" | Dispute has a stated reason |
 | VP-004 | coverage(A) ≥ 1.0 | Fail closed when verification is incomplete |
 | VP-005 | merge(merge(A, V), V) = merge(A, V) | Idempotent merge |
+| VP-006 | ledger(A) = ledger(obs-58c5bb3a1fcc) | Recompute 12-bit flags; match pinned hex/FNV/blob |
+| VP-007 | mixed-verdict families = 6 WG pairs | Do not copy VERIFIED onto DISPUTED/UNCERTAIN peers |
+| VP-008 | unresolved source_file = redis-invariants.json×69 | Source-path + structured-locator pins |
+| VP-009 | P0 holds keep pinned verdicts | No silent promotion of the 16-record hold list |
+
+Integrity batches (candidates only, not canon):
+
+```bash
+python3 cmd/axiom-verdicts/audit_integrity.py --write-run runs/track-c-20261207
+python3 cmd/axiom-verdicts/audit_integrity.py --write-lane2 runs/track-c-lane2-20261207
+cd cmd/axiom-verdicts && python3 -m unittest -q test_integrity_audit.py
+```
+
+Lane 2 continues Track C without mutating `axioms.json`: redis source-path evidence
+(including an out-of-tree orbit file join), locator cache links as evidence-only,
+and documentation of the 19 blocked planning falsification IDs.
 
 ## TestAX Template
 

@@ -46,6 +46,10 @@ GATES=(
     "testax_vp003.py:VP-003:A dispute must have a stated reason"
     "testax_vp004.py:VP-004:Coverage check — fail closed"
     "testax_vp005.py:VP-005:Idempotent merge"
+    "testax_vp006.py:VP-006:Pinned integrity ledger readback"
+    "testax_vp007.py:VP-007:Mixed-verdict equation collision freeze"
+    "testax_vp008.py:VP-008:Source-path and locator pins"
+    "testax_vp009.py:VP-009:P0 hold freeze"
 )
 
 echo "==========================================="
@@ -57,6 +61,8 @@ echo ""
 PASSED=0
 FAILED=0
 FAILED_NAMES=""
+
+cd "$SCRIPT_DIR"
 
 for gate_entry in "${GATES[@]}"; do
     IFS=":" read -r filename gate_id description <<< "$gate_entry"
